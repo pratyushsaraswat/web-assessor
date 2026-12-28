@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block head %}{% if scan.status == "running" %}<meta http-equiv="refresh" content="1">{% endif %}{% endblock %}
+{% block body %}
+<p><a href="/">New scan</a></p>
+<h1>Scan results</h1>
+{% include "results.html" %}
+{% if scan.status != "running" %}
+<p>
+  <a href="/scans/{{ scan.scan_id }}/report.html">Download HTML</a> |
+  <a href="/scans/{{ scan.scan_id }}/report.csv">Download CSV</a> |
+  <a href="/api/scans/{{ scan.scan_id }}">JSON</a>
+</p>
+{% endif %}
+{% endblock %}

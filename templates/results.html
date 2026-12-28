@@ -1,0 +1,19 @@
+<p>Target: {{ scan.target }} | Mode: {{ scan.mode }} | Scan status: <strong>{{ scan.status }}</strong></p>
+{% if scan.status == "partial" %}<p>Some checks could not be decided. See the explanations.</p>{% endif %}
+{% if scan.status == "failed" %}<p>No check could be decided. See the explanations.</p>{% endif %}
+<table>
+  <tr><th>Check</th><th>Resource</th><th>Context</th><th>Status</th><th>Severity</th>
+      <th>Evidence</th><th>Explanation</th><th>Remediation</th></tr>
+  {% for r in scan.results %}
+  <tr>
+    <td>{{ r.check_id }}<br>{{ r.title }}</td>
+    <td>{{ r.resource }}</td>
+    <td>{{ r.auth_context }}</td>
+    <td class="{{ r.status }}">{{ r.status }}</td>
+    <td>{{ r.severity }}</td>
+    <td>{{ r.evidence }}</td>
+    <td>{{ r.explanation }}{% if r.rationale %}<br><strong>Why it matters:</strong> {{ r.rationale }}{% endif %}</td>
+    <td>{{ r.remediation }}</td>
+  </tr>
+  {% endfor %}
+</table>

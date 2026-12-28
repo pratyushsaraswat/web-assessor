@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Security report</title>
+  
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; padding: 0 1rem; color: #222; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    th { background: #f3f3f3; }
+    form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    label { font-size: 14px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 6px; }
+    .pass { color: #176b2c; } .fail, .error { color: #b3141d; } .inconclusive { color: #8a5300; }
+    .pass, .fail, .error, .inconclusive { font-weight: bold; }
+  </style>
+</head>
+<body>
+<h1>Security report</h1>
+<p>Scan ID: df50f175399a4e3fa6681aafa5dd838a</p>
+<p>Target: http://127.0.0.1:8081 | Mode: full | Scan status: <strong>partial</strong></p>
+<p>Some checks could not be decided. See the explanations.</p>
+
+<table>
+  <tr><th>Check</th><th>Resource</th><th>Context</th><th>Status</th><th>Severity</th>
+      <th>Evidence</th><th>Explanation</th><th>Remediation</th></tr>
+  
+  <tr>
+    <td>WEB-001<br>Framing protection</td>
+    <td>/catalog</td>
+    <td>public</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>frame-ancestors &#39;none&#39;</td>
+    <td>An enforced CSP limits who can frame the page. Limit: this reads headers on one page only; it does not test other pages or try a real attack.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-002<br>MIME sniffing protection</td>
+    <td>/catalog</td>
+    <td>public</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>nosniff</td>
+    <td>Required header present.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-003<br>Session cookie HttpOnly</td>
+    <td>/login</td>
+    <td>analyst</td>
+    <td class="inconclusive">inconclusive</td>
+    <td></td>
+    <td>Login: HTTP 200</td>
+    <td>The analyst login was not successful.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-004<br>Session cookie SameSite</td>
+    <td>/login</td>
+    <td>analyst</td>
+    <td class="inconclusive">inconclusive</td>
+    <td></td>
+    <td>Login: HTTP 200</td>
+    <td>The analyst login was not successful.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-005<br>Authentication enforcement</td>
+    <td>/private/profile</td>
+    <td>public</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>HTTP 401 without a session</td>
+    <td>Access without a session was denied.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-006<br>Role enforcement</td>
+    <td>/admin</td>
+    <td>analyst</td>
+    <td class="inconclusive">inconclusive</td>
+    <td></td>
+    <td>Login: HTTP 200</td>
+    <td>The analyst login was not successful.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-007<br>Sensitive response caching</td>
+    <td>/private/profile</td>
+    <td>analyst</td>
+    <td class="inconclusive">inconclusive</td>
+    <td></td>
+    <td>Login: HTTP 200</td>
+    <td>The analyst login was not successful.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-008<br>Diagnostic disclosure</td>
+    <td>/diagnostics</td>
+    <td>public</td>
+    <td class="fail">fail</td>
+    <td>medium</td>
+    <td>HTTP 500; field &#39;debug_trace&#39; present</td>
+    <td>The error response exposes debug details.<br><strong>Why it matters:</strong> Debug details help an attacker understand the application.</td>
+    <td>Return a generic error and keep debug details in server logs.</td>
+  </tr>
+  
+</table>
+</body>
+</html>

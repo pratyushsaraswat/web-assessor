@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Web Assessor</h1>
+<p>Scan only a target you are authorized to test. This version accepts loopback targets only.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form method="post" action="/scans" autocomplete="off">
+  {% for field in fields %}
+  <label>{{ field.name.replace("_", " ") | capitalize }}
+    {% if field.name == "mode" %}
+    <select name="mode">
+      <option value="full">full (all 8 checks)</option>
+      <option value="public">public (001, 002, 005, 008)</option>
+    </select>
+    {% else %}
+    <input name="{{ field.name }}" value="{{ field.default }}"
+           type="{{ 'password' if field.name.endswith('_password') else 'text' }}">
+    {% endif %}
+  </label>
+  {% endfor %}
+  <button>Start scan</button>
+</form>
+
+<h2>Scans</h2>
+<ul>
+  {% for scan in scans %}
+  <li><a href="/scans/{{ scan.scan_id }}">{{ scan.target }} ({{ scan.mode }})</a>: {{ scan.status }}</li>
+  {% else %}
+  <li>No scans yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

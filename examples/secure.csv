@@ -1,0 +1,9 @@
+scan_id,scan_status,check_id,title,resource,auth_context,status,severity,evidence,explanation,rationale,remediation
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-001,Framing protection,/catalog,public,pass,,frame-ancestors 'none',An enforced CSP limits who can frame the page. Limit: this reads headers on one page only; it does not test other pages or try a real attack.,,
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-002,MIME sniffing protection,/catalog,public,pass,,nosniff,Required header present.,,
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-003,Session cookie HttpOnly,/login,analyst,pass,,lab_session: HttpOnly present,JavaScript cannot read the session cookie.,,
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-004,Session cookie SameSite,/login,analyst,pass,,lab_session: SameSite=Lax,"The cookie follows the lab policy. Limit: SameSite reduces cross-site request forgery but does not replace CSRF tokens. Lax still sends the cookie on top-level links, and sibling subdomains count as same-site.",,
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-005,Authentication enforcement,/private/profile,public,pass,,HTTP 401 without a session,Access without a session was denied.,,
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-006,Role enforcement,/admin,analyst,pass,,"Admin: record received; analyst: HTTP 403, denied",Only the administrator can read the record.,,
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-007,Sensitive response caching,/private/profile,analyst,pass,,Cache-Control: no-store,The sensitive response must not be stored.,,
+ca8378b2a0c54e6f827c5f58f8177668,completed,WEB-008,Diagnostic disclosure,/diagnostics,public,pass,,HTTP 500; field 'debug_trace' absent,The error is generic. The HTTP status alone does not prove disclosure.,,

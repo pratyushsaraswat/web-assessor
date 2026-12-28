@@ -1,0 +1,9 @@
+scan_id,scan_status,check_id,title,resource,auth_context,status,severity,evidence,explanation,rationale,remediation
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-001,Framing protection,/catalog,public,pass,,frame-ancestors 'none',An enforced CSP limits who can frame the page. Limit: this reads headers on one page only; it does not test other pages or try a real attack.,,
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-002,MIME sniffing protection,/catalog,public,pass,,nosniff,Required header present.,,
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-003,Session cookie HttpOnly,/login,analyst,inconclusive,,Login: HTTP 200,The analyst login was not successful.,,
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-004,Session cookie SameSite,/login,analyst,inconclusive,,Login: HTTP 200,The analyst login was not successful.,,
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-005,Authentication enforcement,/private/profile,public,pass,,HTTP 401 without a session,Access without a session was denied.,,
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-006,Role enforcement,/admin,analyst,inconclusive,,Login: HTTP 200,The analyst login was not successful.,,
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-007,Sensitive response caching,/private/profile,analyst,inconclusive,,Login: HTTP 200,The analyst login was not successful.,,
+df50f175399a4e3fa6681aafa5dd838a,partial,WEB-008,Diagnostic disclosure,/diagnostics,public,fail,medium,HTTP 500; field 'debug_trace' present,The error response exposes debug details.,Debug details help an attacker understand the application.,Return a generic error and keep debug details in server logs.

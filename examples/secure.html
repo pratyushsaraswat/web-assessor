@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Security report</title>
+  
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; padding: 0 1rem; color: #222; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    th { background: #f3f3f3; }
+    form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    label { font-size: 14px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 6px; }
+    .pass { color: #176b2c; } .fail, .error { color: #b3141d; } .inconclusive { color: #8a5300; }
+    .pass, .fail, .error, .inconclusive { font-weight: bold; }
+  </style>
+</head>
+<body>
+<h1>Security report</h1>
+<p>Scan ID: ca8378b2a0c54e6f827c5f58f8177668</p>
+<p>Target: http://127.0.0.1:8082 | Mode: full | Scan status: <strong>completed</strong></p>
+
+
+<table>
+  <tr><th>Check</th><th>Resource</th><th>Context</th><th>Status</th><th>Severity</th>
+      <th>Evidence</th><th>Explanation</th><th>Remediation</th></tr>
+  
+  <tr>
+    <td>WEB-001<br>Framing protection</td>
+    <td>/catalog</td>
+    <td>public</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>frame-ancestors &#39;none&#39;</td>
+    <td>An enforced CSP limits who can frame the page. Limit: this reads headers on one page only; it does not test other pages or try a real attack.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-002<br>MIME sniffing protection</td>
+    <td>/catalog</td>
+    <td>public</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>nosniff</td>
+    <td>Required header present.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-003<br>Session cookie HttpOnly</td>
+    <td>/login</td>
+    <td>analyst</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>lab_session: HttpOnly present</td>
+    <td>JavaScript cannot read the session cookie.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-004<br>Session cookie SameSite</td>
+    <td>/login</td>
+    <td>analyst</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>lab_session: SameSite=Lax</td>
+    <td>The cookie follows the lab policy. Limit: SameSite reduces cross-site request forgery but does not replace CSRF tokens. Lax still sends the cookie on top-level links, and sibling subdomains count as same-site.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-005<br>Authentication enforcement</td>
+    <td>/private/profile</td>
+    <td>public</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>HTTP 401 without a session</td>
+    <td>Access without a session was denied.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-006<br>Role enforcement</td>
+    <td>/admin</td>
+    <td>analyst</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>Admin: record received; analyst: HTTP 403, denied</td>
+    <td>Only the administrator can read the record.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-007<br>Sensitive response caching</td>
+    <td>/private/profile</td>
+    <td>analyst</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>Cache-Control: no-store</td>
+    <td>The sensitive response must not be stored.</td>
+    <td></td>
+  </tr>
+  
+  <tr>
+    <td>WEB-008<br>Diagnostic disclosure</td>
+    <td>/diagnostics</td>
+    <td>public</td>
+    <td class="pass">pass</td>
+    <td></td>
+    <td>HTTP 500; field &#39;debug_trace&#39; absent</td>
+    <td>The error is generic. The HTTP status alone does not prove disclosure.</td>
+    <td></td>
+  </tr>
+  
+</table>
+</body>
+</html>

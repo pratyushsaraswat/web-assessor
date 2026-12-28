@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Web Assessor{% endblock %}</title>
+  {% block head %}{% endblock %}
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 1200px; padding: 0 1rem; color: #222; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    th { background: #f3f3f3; }
+    form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    label { font-size: 14px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 6px; }
+    .pass { color: #176b2c; } .fail, .error { color: #b3141d; } .inconclusive { color: #8a5300; }
+    .pass, .fail, .error, .inconclusive { font-weight: bold; }
+  </style>
+</head>
+<body>{% block body %}{% endblock %}</body>
+</html>
